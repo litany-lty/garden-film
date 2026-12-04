@@ -16,6 +16,8 @@
 | `out/ambience.wav` | 程序合成的环境声（水声、鸟鸣、风声），`tools/mux.py` 的输入 |
 | `out/garden_silent.mp4` | 无声画面（CRF 12），`tools/mux.py` 的输入 |
 | `out/frames/` | 900 帧 PNG（2.5 GB）；只改字幕或配乐时不必重渲 |
+| `https://github.com/litany-lty/garden-film` | 公开仓库（MIT）：本项目的源码与文档；`out/`（3.2 GB 渲染产物）与 `node_modules/` 不入库 |
+| `https://github.com/litany-lty/garden-film/releases/tag/v0.1.0` | Release：成片 `garden_sample.mp4`（75.2 MB）、联系表 `contact_sheet.jpg`、冬季柳树对照图 |
 | `README.md` | 做法、运行方式、调试参数、本轮改动、已知不足、许可 |
 | `docs/research-report.md` | 调研报告（十二节）；第十二节是本轮清单落地情况与踩过的坑。工作目录里的原件是 `../threejs-guofeng-realistic-video-research.md`，改动以原件为准 |
 | `HANDOFF.md` | 本交接文档 |
@@ -30,6 +32,7 @@
 | `mvs_8696f7f550574fc0a907835d61958d6d`（2026-12-04 晚） | 池水接收阴影与深度吸收（折射池底、Beer-Lambert 吸收、Voronoi 焦散）；镜头 3–4 重渲与前后对比 | `src/world/water.js`（重写）、`src/core/engine.js`（新增 `fragmentOut` 钩子）、`README.md`、`HANDOFF.md` | 17 / 20 / 25 / 27.5 秒静帧无着色器报错；对比视频与拼图已看过 | 只影响镜头 3、4；成片 `out/garden_sample.mp4` 仍是第二版，未整体重渲 | 池底无真实几何；驳岸水下段不可见；见 §5 |
 | `mvs_8696f7f550574fc0a907835d61958d6d`（2026-12-04 晚） | 春天树线里有黄叶树：ez-tree 的 Aspen 预设贴图本身是黄橙色，改为叶色由季节决定、贴图只给明暗；冬天落叶树落尽（哈希阈值 `>` 改 `>=`：约 0.8% 的格子在 float32 下被舍入成 0，整格叶子留了下来）；雪加偏置，枝条、柳丝、竹子上也有积雪；冬季不再向春天漂移；全片重渲为第八版 | `src/world/{season,trees,bamboo}.js`、`src/core/{engine,glsl}.js`、`src/shots.js`、`README.md`、`HANDOFF.md` | 见 §4 | 全片；成片 `out/garden_sample.mp4` 为第八版 | 声音只量了响度，没有听过；太阳方向四季不变；见 §5 |
 | `mvs_8696f7f550574fc0a907835d61958d6d`（2026-12-04 深夜） | 单独修冬季柳树：柳条与嫩枝是黄绿色木质，叶片落尽后整棵树仍是绿的，冬季改成枯黄褐（树皮不动）；只重渲冬季镜头 220 帧，成片为第九版 | `src/world/trees.js`、`README.md`、`HANDOFF.md`、`../threejs-guofeng-realistic-video-research.md` | 见 §4 | 只影响冬季镜头（第 680–899 帧）；非冬季帧与第八版逐像素相同 | 声音只量了响度；柳条枯色偏金黄，没有再压暗 |
+| `mvs_8696f7f550574fc0a907835d61958d6d`（2026-12-04 深夜） | 按主人要求把项目开源到 GitHub：新建公开仓库 `litany-lty/garden-film`（MIT），加 `.gitignore`（忽略 `node_modules/`、`out/`）与 `LICENSE`，调研报告收进 `docs/`，提交推送；成片与对照图作为 v0.1.0 Release 附件 | `.gitignore`、`LICENSE`、`README.md`、`HANDOFF.md`、`docs/research-report.md`（并在 `garden-film/` 内初始化 git 仓库） | 见 §4 | 仅本目录；未改动其它项目；提交作者用 GitHub 隐私邮箱 `57203670+litany-lty@users.noreply.github.com` | 成片 75 MB 不入库，走 Release 附件；仓库只推了当前这一版代码 |
 
 ## 3. 片子结构
 
@@ -48,6 +51,7 @@
 - `node tools/check.mjs --boot`：18 个模块通过静态检查；页面启动后渲 2 / 11.5 / 20 / 28 秒四帧，没有着色器或控制台报错。
 - 抽帧看过（`out/contact_sheet.jpg`、`out/spring_winter.jpg`、`out/willow_final.jpg`、`out/flower_seq.jpg`）：春天树线全绿；冬天树线落尽、枝上积雪；17 秒处柳树冠顶没有裸露的枝梢；16 秒处连续四帧里荷花的虚化一致；三处叠化是真的 0.7 秒叠化；15–18 秒是纯夏天的池塘，19 秒起转黄，20.6 秒入秋；字幕五句带季节字。
 - 冬季柳树（第九版）：改前/改后静帧 `out/willow_winter_before_after.jpg` 看过，冬季柳树由绿转枯黄褐，近景里柳条与嫩枝都是枯色；非冬季对照帧（20 秒）改前改后逐像素差 0；第 790 帧新旧对比，缩小后结构差异只在右侧柳树区域和底部字幕区（原始帧没有字幕）；重抽的 `out/contact_sheet.jpg` 里冬季四帧的柳树都是枯色。
+- 开源（第九版之后）：仓库 `litany-lty/garden-film` 为 PUBLIC，远端 37 个文件（`out/`、`node_modules/` 未入库），已设话题标签；v0.1.0 Release 挂了成片（75,222,241 字节）、联系表与冬季柳树对照图。推送前扫过一遍硬编码凭据（token / 私钥 / 密码样式），没有发现。
 - 风：固定机位渲染 11.0 s 与 11.5 s 两帧，柳条区域差异 43.8、竹叶区域 22.6、天空 4.4，植物在动（上一版测得，本轮没有重测）。
 
 ## 5. 未覆盖与已知不足
