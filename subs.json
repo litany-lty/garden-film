@@ -1,0 +1,13 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "zhFont": "/System/Library/Fonts/Supplemental/Songti.ttc",
+  "enFont": "/System/Library/Fonts/Supplemental/Georgia.ttf",
+  "lines": [
+    { "start": 0.8, "end": 7.3, "zh": "春 · 粉墙竹影，月洞初见", "en": "Spring — bamboo shadows on a white wall, a first look through the moon gate" },
+    { "start": 8.5, "end": 14.5, "zh": "夏 · 石有洞天，日光穿漏", "en": "Summer — the stone holds a sky of its own; sunlight slips through its hollows" },
+    { "start": 15.5, "end": 18.3, "zh": "夏 · 曲桥临水，荷风入波", "en": "Summer — the zigzag bridge meets the water; lotus leaves stir the ripples" },
+    { "start": 18.9, "end": 22.5, "zh": "秋 · 亭影入波，落叶知时", "en": "Autumn — the pavilion falls into the ripples; falling leaves tell the season" },
+    { "start": 23.5, "end": 29.3, "zh": "冬 · 一园山水，半日清闲", "en": "Winter — a garden of hills and water, half a day of quiet" }
+  ]
+}
